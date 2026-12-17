@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ article.title| safe }}</h2>
+<p>Bo'sh joylar: {{ article.free_seats }}</p>
+
+{% for message in messages %}
+    <div class="alert alert-info">{{ message }}</div>
+{% endfor %}
+
+<form method="post">
+    {% csrf_token %}
+    {% for name, seats in groups %}
+        <h4 class="mt-4">{{ name }}</h4>
+        {% for seat in seats %}
+            <button type="submit" name="seat" value="{{ seat.pk }}"
+                    class="btn m-1 {% if seat.is_sold %}btn-secondary{% else %}btn-outline-success{% endif %}"
+                    {% if seat.is_sold %}disabled{% endif %}
+                    onclick="return confirm('{{ seat.number }}-joyni olasizmi?')">
+                {{ seat.number }}
+            </button>
+        {% endfor %}
+    {% endfor %}
+</form>
+
+<a href="../">Orqaga</a>
+{% endblock %}

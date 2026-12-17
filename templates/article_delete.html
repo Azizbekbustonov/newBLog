@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<h1>Postni O'chirish</h1>
+<form action="" method="post">
+    {% csrf_token %}
+    <p>"{{article.title}}" nomli postni o'chirishni xohlaysizmi? </p>
+    <button type="submit" class="btn btn-danger ml-2">Ha</button>
+</form>
+{% endblock content %}
+
+
+<!--
+Post so'zini katta yoki kichik boloishi ahamaiyatsiz lekin hozri kichkina
+yozish kopchilik uchun keng tarqalgan yo'l.
+btn bu oddiy tugma ko'rinishi.
+btn-info bu havorang tugma, "Saqlash" uchun mos.
+btn-danger bu qizil tugma, o'chirish kabi xavfli amal uchun.
+ml-2 bu chap tomondan bo'sh joy.
+-->

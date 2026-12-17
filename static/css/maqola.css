@@ -1,0 +1,117 @@
+.maqolalar{
+
+    margin-top: 5%;
+     justify-content: safe center;   /* sig'sa o'rtada, sig'masa chapdan scroll */
+    padding-left: 2%;               /* chap tomondan joy */
+    scroll-padding-left: 2%;        /* scroll paytida ham shu joy saqlanadi */
+    display: flex;
+    width: 95%;
+    flex-wrap: nowrap;              /* pastga tushmaydi, bitta qatorda turadi */
+    gap: 0.1%;                        /* kartalar orasidagi masofa */
+    overflow-x: auto;               /* yonga scroll */
+    scroll-snap-type: x mandatory;  /* surganda karta chetiga to'xtaydi */
+    scrollbar-width: none;          /* Firefox */
+    -ms-overflow-style: none;       /* eski Edge */
+
+}
+.maqolalar::after {
+    content: "";
+    flex: 0 0 2%;                   /* o'ng tomondan xuddi shuncha joy */
+}
+
+.card{
+    flex: 0 0 calc((100% - 0.2%) / 3);                  /* ekranda 3 ta karta, kichraymaydi */
+    max-width: 350px;
+    height: 270px;
+    scroll-snap-align: start;
+    /* qolgan qatorlaringiz (border, background va h.k.) o'z joyida qolsin */
+
+}
+
+/* Telefonda bitta karta to'liq ko'rinsin */
+@media (max-width: 768px) {
+    .card{
+        flex: 0 0 85%;
+    }
+}
+
+
+
+
+.card{
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(1px);
+    overflow-block: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.3);  /* yupqa yaltiroq chegara */
+    border-radius: 24px;
+    margin: 1.5%;
+    width: 45%;
+    height: 300px;
+    text-decoration: none;
+    max-width: 350px;
+}
+
+
+
+.card_rasm {
+    position: relative;
+    height: 220px;
+}
+
+.card_rasm .card-img-top {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card_rasm .card_body {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 12px;
+    color: white;            /* yozuv rangi shu yerda */
+    font-size: 22px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+
+.card_rasm .card_body * {
+    color: white;            /* ichidagi p, h2 ham oq bo'ladi */
+    margin: 0;
+}
+
+
+.card_b{
+    text-decoration: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+.card-img-top{
+    width: 100%;
+    height: 70%;
+}
+
+.card-header{
+padding-left: 2px;
+    padding-right: 2px;
+    padding-bottom: 0;
+
+}
+
+
+.card-body{
+    margin-bottom: 0;
+    padding: 0;
+    text-align: right;
+}
+
+
+.card-footer{
+padding: 0;
+}
+.card a{
+    text-decoration: none;
+}

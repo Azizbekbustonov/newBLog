@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uch nuqtali menyu</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; }
+  body.tungi { background: #121212; color: #eee; }
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .menyu { position: relative; }
+
+  .nuqta {
+    font-size: 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: inherit;
+    padding: 4px 12px;
+  }
+
+  .oyna {
+    display: none;              /* boshida yashirin */
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 200px;
+    background: white;
+    color: #222;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    overflow: hidden;
+    z-index: 10;
+  }
+
+  .oyna.ochiq { display: block; }
+
+  .oyna button {
+    width: 100%;
+    padding: 12px 16px;
+    border: none;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .oyna button:hover { background: #f0f0f0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h3>Mening saytim</h3>
+
+  <div class="menyu">
+    <button class="nuqta" id="nuqta">⋮</button>
+
+    <div class="oyna" id="oyna">
+      <button id="tema">🌙 Tungi rejim</button>
+      <button id="katta">🔠 Matnni kattalashtirish</button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const nuqta = document.getElementById('nuqta');
+  const oyna = document.getElementById('oyna');
+
+  // Uch nuqta bosilganda ochish yoki yopish
+  nuqta.addEventListener('click', function (e) {
+    e.stopPropagation();
+    oyna.classList.toggle('ochiq');
+  });
+
+  // Oyna ichi bosilsa, yopilmasin
+  oyna.addEventListener('click', function (e) {
+    e.stopPropagation();
+  });
+
+  // Tashqariga bosilsa, yopilsin
+  document.addEventListener('click', function () {
+    oyna.classList.remove('ochiq');
+  });
+
+  // Tungi rejim
+  document.getElementById('tema').addEventListener('click', function () {
+    document.body.classList.toggle('tungi');
+  });
+
+  // Matn o'lchami
+  document.getElementById('katta').addEventListener('click', function () {
+    const h = document.documentElement;
+    h.style.fontSize = h.style.fontSize === '20px' ? '16px' : '20px';
+  });
+</script>
+
+</body>
+</html>

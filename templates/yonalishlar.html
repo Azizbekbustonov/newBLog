@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Bosh sahifa{% endblock title %}
+{% block body_class %}yonalish-sahifa{% endblock %}
+{% block content %}
+{% if user.is_superuser %}
+
+    <a href="{% url 'article_create' %}" class="button">Yangi yo'nalish qo'shish</a>
+{% endif %}
+
+
+
+<div class="maqolalar_a">
+    {% for article in object_list %}
+    <a href="{% url 'article_detail' article.id %}" class="card_ab">
+        <div class="card_a">
+            <div class="card_a_rasm">
+                {% if article.photo %}
+                 <img class="card_a-img-top" src="{{ article.photo.url }}" alt="{{ article.title }}">
+                {% endif %}
+                <div class="card_a_body">
+                        <h5>{{article.body|safe}}</h5>
+
+                                    </div>
+            </div>
+            <div class="card_a-header">
+                <h2>{{ article.title |safe }}</h2>
+            </div>
+
+            <div class="card_a-body">
+                {{ article.summary |safe }}
+            </div>
+        </div>
+    </a>
+    {% empty %}
+        <p>Hozircha maqolalar yo'q.</p>
+    {% endfor %}
+</div>
+
+{% endblock content %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+{% for article in object_list %}
+<a href="{% url 'article_detail' article.pk %}" style="text-decoration:none; color:inherit;">
+    <div class="card">
+        <h2>{{ article.title |safe }}</h2>
+        <p>{{ article.summary |safe }}</p>
+
+    </div>
+</a>
+{% endfor %}
+{% endblock %}
+
+
+
+
+
+<!-- izoh shu paygacha katta ehtimol bilan ishlamagan shunki base
+hmtlqoshtirnoqsizyozilgan
+
+keyin for article qismindan keyin  a link qo'shildi bu bitta postga bosihshi shu
+ postga olib kirishini koorstadi
+
+
+-->

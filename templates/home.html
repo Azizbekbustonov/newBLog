@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Bosh sahifa{% endblock title %}
+
+{% block body_class %}home-page{% endblock body_class %}
+
+{% block content %}
+
+<div class="home">
+    <div class="home_quti">
+        <img class="home_rasm" src="{% static 'imgs/about.png' %}" alt="rasm">
+        <div class="home_yozuv">
+            <h1>Parvozmi - Avia Uz</h1>
+            <p>Manzil sari ishonchli yo'l</p>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+<div class="maqolalar">
+    {% for article in object_list %}
+    <a href="{% url 'article_detail' article.pk %}" class="card">
+        <div class="card_b">
+
+            <div class="card_rasm">
+                {% if article.photo %}
+                 <img class="card-img-top" src="{{ article.photo.url }}" alt="{{ article.title }}">
+                {% endif %}
+                <div class="card_body">
+                    <h5>{{article.body|safe}}</h5>
+                                    </div>
+            </div>
+            <div class="card-header">
+                <span class="font-weight-bold">
+
+                        <h4>{{ article.title | safe}}</h4>
+                </span>
+            </div>
+
+            <div class="card-body">
+                {{ article.summary |safe }}...
+            </div>
+
+<!--            <div class="card-footer text-left text-muted">
+                <span class="text-muted">muallif {{ article.author|title }} · {{ article.date }}</span>
+            </div> -->
+        </div>
+     </a>
+
+        <br>
+    {% empty %}
+        <p>Hozircha maqolalar yo'q.</p>
+    {% endfor %}
+</div>
+
+<script>
+const box = document.querySelector('.maqolalar');
+
+function keyingiKarta() {
+    const card = box.querySelector('.card');
+    if (!card) return;                        // maqola yo'q bo'lsa, hech narsa qilmaydi
+    const qadam = card.offsetWidth + 24;      // bitta karta + oraliq
+    const oxiriga_yetdi = box.scrollLeft + box.clientWidth >= box.scrollWidth - 5;
+
+    if (oxiriga_yetdi) {
+        box.style.scrollBehavior = 'auto';
+    box.scrollLeft = 0;
+
+    requestAnimationFrame(() => {
+        box.style.scrollBehavior = 'smooth';
+    });
+} else {
+        box.scrollBy({ left: qadam, behavior: 'smooth' });   // bitta karta suriladi
+    }
+}
+
+let taymer = setInterval(keyingiKarta, 2000);   // har 3 soniyada
+
+// Sichqoncha karta ustida tursa, to'xtaydi
+box.addEventListener('mouseenter', () => clearInterval(taymer));
+box.addEventListener('mouseleave', () => taymer = setInterval(keyingiKarta, 3000));
+</script>
+
+{% endblock content %}

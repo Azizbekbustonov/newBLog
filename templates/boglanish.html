@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Boglanish-page{% endblock title %}
+{% block body_class %}boglanish-page{% endblock %}
+{% block content %}
+
+<div class="boglanish">
+    <div class="contact-title">
+        <div class="title-line">
+            <span></span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-envelope-fill" viewBox="0 0 16 16">
+  <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/>
+</svg>
+            <span></span>
+        </div>
+
+        <h1>   </h1>
+        <p>Biz bilan bogʻlaning. Sizning savollaringizga<br>albatta javob beramiz!</p>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row g-4">
+
+
+
+
+
+
+
+
+        <!-- CHAP KARTA -->
+
+        <div class="col-lg-5">
+            <div class="contact-card info-card">
+                <h3 class="form-title">Ma'lumotlar</h3>
+
+<div class="info-item">
+    <div class="info-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-telephone-fill" viewBox="0 0 16 16">
+  <path fill-rule="evenodd" d="M1.885.511a1.745 1.745 0 0 1 2.61.163L6.29 2.98c.329.423.445.974.315 1.494l-.547 2.19a.68.68 0 0 0 .178.643l2.457 2.457a.68.68 0 0 0 .644.178l2.189-.547a1.75 1.75 0 0 1 1.494.315l2.306 1.794c.829.645.905 1.87.163 2.611l-1.034 1.034c-.74.74-1.846 1.065-2.877.702a18.6 18.6 0 0 1-7.01-4.42 18.6 18.6 0 0 1-4.42-7.009c-.362-1.03-.037-2.137.703-2.877z"/>
+</svg></div>
+    <div>
+        <h5>+998 90 101 00 00</h5>
+        <p>Dushanba – Shanba, 9:00 – 18:00</p>
+    </div>
+</div>
+
+<div class="info-item">
+    <div class="info-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-envelope-fill" viewBox="0 0 16 16">
+  <path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/>
+</svg></div>
+    <div>
+        <h5>info@aviauz.uz</h5>
+        <p>Bizga elektron pochta orqali yozing</p>
+    </div>
+</div>
+
+<div class="info-item">
+    <div class="info-icon"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="currentColor" class="bi bi-geo-alt-fill" viewBox="0 0 16 16">
+  <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/>
+</svg></div>
+    <div>
+        <h5>Toshkent, Oʻzbekiston</h5>
+        <p>Amir Temur koʻchasi, 1-uy</p>
+    </div>
+</div>
+
+            </div>
+        </div>
+
+
+
+
+
+
+
+
+
+
+        <!-- O'NG KARTA -->
+
+
+        <div class="col-lg-7">
+            <div class="contact-card">
+                <!-- 3-qadamda to'ldiramiz -->
+
+
+
+
+<i class="bi bi-airplane-fill flight-plane"></i>
+
+<h3 class="form-title">Xabar Yuborish</h3>
+
+<form method="post">
+    {% csrf_token %}
+
+    <div class="row g-3">
+        <div class="col-md-6">
+            <input type="text" name="ism" class="form-control" placeholder="Ismingiz *" required>
+        </div>
+        <div class="col-md-6">
+            <input type="email" name="email" class="form-control" placeholder="Email manzilingiz *" required>
+        </div>
+        <div class="col-12">
+            <input type="text" name="mavzu" class="form-control" placeholder="Xabar mavzusi">
+        </div>
+        <div class="col-12">
+            <textarea name="xabar" class="form-control" rows="3" placeholder="Xabaringiz *" required></textarea>
+        </div>
+        <div class="col-12">
+            <button type="submit" class="">
+              Yuborish
+            </button>
+        </div>
+    </div>
+</form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+<!-- Pastki bezak: punktir chiziq + samolyot -->
+
+
+{% endblock content %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="a_card">
+        {% if object.photo %}
+            <img class="a_card-img-top" src="{{ object.photo.url }}" alt="{{ object.title }}">
+        {% endif %}
+        <div class="a_card-body">
+            <h1 class="a_card-title">{{ object.title | safe }}</h1>
+
+            {% if user.is_superuser %}
+                <h6 class="a_card-subtitle">Muallif: {{ object.author }} | {{ object.date }}</h6>
+                <br>
+            {% endif %}
+
+            <p>Narxi: {{ object.summary|safe }}</p>
+            <p class="a_card-text">Ketish vaqti: {{ object.body|safe }}</p>
+            <br>
+
+            <p>Qolgan biletlar soni: {{ object.free_seats }}</p>
+
+            <div class="a_card-actions">
+                {% if user.is_superuser %}
+                    <a class="a_btn a_btn-edit" href="{% url 'article_edit' object.pk %}">Tahrirlash</a>
+                    <a class="a_btn a_btn-delete" href="{% url 'article_delete' object.pk %}">O'chirish</a>
+                {% endif %}
+
+                <a class="a_btn a_btn-list" href="{% url 'article_list' %}">Barcha biletlar</a>
+
+                <button type="button" class="buying_t"
+                        onclick="location.href='{% url 'buy_ticket' object.pk %}'">
+                    Sotib Olish
+                </button>
+            </div>
+
+                <div class="card_comments">Izohlar</div>
+                {% for comment in object.comments.all %}
+                    <div class="comments_body">
+                        <blockquote class="blockquote mb-0">
+                             <p>{{ comment.comment }}</p>
+                            <footer class="blockquote-footer">{{ comment.author }}</footer>
+                        </blockquote>
+                        <br>
+                    </div>
+                {% empty %}
+                    <p>Hozircha izoh yo'q.</p>
+                {% endfor %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}

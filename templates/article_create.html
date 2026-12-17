@@ -1,0 +1,34 @@
+{%extends 'base.html'%}
+{%load static %}
+{% load crispy_forms_tags %}
+{% block content %}
+<h1>Yangi Post</h1>
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.media }}
+    {{ form | crispy }}
+    <button class="button" type="submit">
+        Saqlash
+    </button>
+</form>
+{% endblock content %}
+
+
+
+
+
+<!-- rasmlar bn ishlashda shu narsadan foydalaniladi
+
+
+
+
+
+
+1 xato  urlda pk qilib ketganman
+ 2 xato base htmlda qoshtirmoq qoymanbman
+
+
+3 justify-content: safe center;  o'rtada turishi uchun
+
+
+-->
