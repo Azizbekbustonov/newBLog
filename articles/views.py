@@ -46,9 +46,11 @@ class ArticleCreateView(LoginRequiredMixin,CreateView,UserPassesTestMixin):
     fields = ['title','summary', 'body','photo',]
 
     def form_valid(self, form):
+        print("YUKLANGAN FAYL:", self.request.FILES)
+        print("PHOTO:", form.cleaned_data.get('photo'))
+
         form.instance.author = self.request.user
         return super().form_valid(form)
-
 
     # super user ekanligini tekshirish
     def test_func(self):

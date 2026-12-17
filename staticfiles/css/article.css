@@ -1,0 +1,117 @@
+/*=======================================================
+   YO'NALISHLAR SAHIFASI
+   ======================================================= */
+body.yonalish-sahifa {
+    background-image: url('../imgs/yu.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+.maqolalar_a {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    width: 60%;
+    height: 45%;
+    max-width: 600px;
+    margin-top: 10px;
+    padding: 0 15px;
+}
+
+.card_a {
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(20px) saturate(180%); /* iPhone Safari uchun shart */
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 22px;
+    width: 100%;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+}
+.card_a a {
+
+    text-decoration: none;
+    color: inherit; /* ko'k rang ham ketsin */
+}
+
+
+
+.card_ab {
+    display: block;          /* a teg karta bo'lib tursin */
+    text-decoration: none;
+    color: #fff;
+    cursor: pointer;
+    /* qolgan xossalar avvalgidek */
+}
+
+
+.card_a_rasm {
+    position: relative;
+    height: 320px;
+}
+
+.card_a_rasm .card_a-img-top {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.card_a_rasm .card_a_body {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 12px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+}
+
+.card_a-rasm .card_a-header h2 {
+    margin: 0;
+    color: white;
+    font-size: 22px;
+}
+
+.card_a a:hover {
+    text-decoration: none;
+}
+.card_a-img-top {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+}
+
+.card_a-header {
+    color: black;
+    text-decoration: none;
+    padding: 8px 12px;
+}
+
+.card_a-body{
+    color: black;
+    font-size: large;
+    text-align: right;
+    padding-right: 10px;
+}
+
+/* Telefonda 1 ta ustun bo'lsin */
+@media (max-width: 576px) {
+    .maqolalar_a {
+        grid-template-columns: 1fr;
+    }
+}
+.buying_t{
+    background-color: limegreen;
+    color: azure;
+    border: none ;
+    margin-left: 60%;
+    max-width: 200px;
+
+}
